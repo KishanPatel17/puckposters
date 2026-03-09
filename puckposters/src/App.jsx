@@ -229,14 +229,17 @@ function App() {
   const fetchSchedule = async () => {
     try {
       const monthSegment = month === "now" ? "now" : month; // 'now' or 'YYYY-MM'
-      const url = `https://corsproxy.io/?https://api-web.nhle.com/v1/club-schedule/${teamCode}/month/${monthSegment}`;
+      const url = `https://corsproxy.io/?url=https://api-web.nhle.com/v1/club-schedule/${teamCode}/month/${monthSegment}`;
+      console.log("The url was " + url);
       const res = await axios.get(url);
       const raw = res.data.games || [];
       const converted = convertScheduleToTimezone(raw, timezone, teamCode);
       setGames(converted);
+
     } catch (err) {
       console.error("Error fetching schedule:", err);
     }
+
   };
 
   // Auto-fetch when team/month/timezone changes
